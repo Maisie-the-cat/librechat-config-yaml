@@ -1,52 +1,60 @@
 import json
 import requests
+from dotenv import load_dotenv
+import os
+from pathlib import Path
 
 def get_api_key():
-    return input("Please enter your API key: ")
+    """Get API key from .env file in the current directory or prompt user for input."""
+    env_path = Path(__file__).parent / '.env'
+    load_dotenv(dotenv_path=env_path)
+    key = os.getenv('TOGETHERAI_API_KEY')
+    if key:
+        return key
+    
+    return input("Please enter your together.ai API key (press Enter to skip): ").strip() or None
 
-# API endpoint
-url = "https://api.together.xyz/v1/models"
-
-def main():
-    # Get API key from user input
-    api_key = get_api_key()
-
-    # headers
+def fetch_models(api_key):
+    """Fetch models from Together AI API."""
+    url = "https://api.together.xyz/v1/models"
     headers = {
         "accept": "application/json",
         "Authorization": f"Bearer {api_key}"
     }
-
-    # make request
-    response = requests.get(url, headers=headers)
-
-    # Print status code and content for debugging
-    print(f"Status Code: {response.status_code}")
-    print(f"Response Content: {response.text}")
-
-    # Check if the request was successful
-    if response.status_code == 200:
-        try:
-            data = response.json()
-        except requests.exceptions.JSONDecodeError:
-            print("Failed to decode JSON. Response content:", response.text)
-        else:
-            # extract an ordered list of unique model IDs
-            model_ids = sorted(
-                [
-                    model['id']
-                    for model in data
-                    if model['type'] == 'chat'
-                ]
-            )
-
-            # write result to a text file
-            with open("togetherai.txt", "w") as file:
-                json.dump(model_ids, file, indent=2)
+    
+    try:
+        response = requests.get(url, headers=headers)
+        response.raise_for_status()
+        
+        data = response.json()
+        # Extract and sort model IDs for chat models
+        model_ids = sorted([
+            model['id']
+            for model in data
+            if model['type'] == 'chat'
+        ])
+        return model_ids
             
-            print("Model IDs have been written to togetherai.txt")
+    except Exception as e:
+        print(f"Error fetching models: {str(e)}")
+        return None
+
+def main():
+    api_key = get_api_key()
+    
+    if not api_key:
+        print("No API key provided. Skipping model fetch.")
+        return
+    
+    print("Fetching models from Together AI API...")
+    models = fetch_models(api_key)
+    
+    if models:
+        with open("togetherai.txt", "w") as file:
+            json.dump(models, file, indent=2)
+        print(f"Successfully saved {len(models)} models to togetherai.txt")
     else:
-        print(f"Request failed with status code: {response.status_code}")
+        print("Failed to fetch models.")
 
 if __name__ == "__main__":
     main()
