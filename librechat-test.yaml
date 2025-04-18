@@ -1,4 +1,4 @@
-version: 1.2.1
+version: 1.2.4
 
 cache: true
 fileStrategy: "firebase"
@@ -13,19 +13,6 @@ registration:
     - "github"
     - "google"
     - "openid"
-
-  termsOfService:
-    externalUrl: "https://github.com/LibreChat-AI/librechat-config-yaml"
-    openNewTab: true
-    modalAcceptance: true
-    modalTitle: "Important Notice"
-    modalContent: |
-      # Configuration Update Required
-      ## Notice
-      The `librechat.yaml` configuration file you are currently using has been deprecated.
-
-      To continue receiving updates and ensure compatibility, please update your `CONFIG_PATH` to the following URL:
-      `https://raw.githubusercontent.com/LibreChat-AI/librechat-config-yaml/refs/heads/main/librechat-test.yaml`
 
 endpoints:
   custom:
@@ -130,6 +117,8 @@ endpoints:
           - amazon.nova-pro-v1:0
           - anubis-pro-105b-v1
           - chatgpt-4o-latest
+          - chatx
+          - chatx-fast
           - chatx_cheap_128k
           - chatx_cheap_32k
           - chatx_cheap_4k
@@ -140,6 +129,8 @@ endpoints:
           - chatx_premium_32k
           - chatx_premium_4k
           - chatx_premium_8k
+          - cheap
+          - cheap-fast
           - chronos-hermes-13b-v2
           - claude-2
           - claude-2.0
@@ -154,6 +145,7 @@ endpoints:
           - claude-3-5-sonnet-20241022
           - claude-3-5-sonnet-20241022-v2
           - claude-3-5-sonnet-latest
+          - claude-3-7-sonnet
           - claude-3-7-sonnet-20250219
           - claude-3-7-sonnet-20250219-v1
           - claude-3-7-sonnet-latest
@@ -172,8 +164,8 @@ endpoints:
           - claude-3.7-sonnet
           - claude-instant-v1
           - claude-v2
-          - claude2
           - codegemma-7b-it
+          - codellama-7b-instruct-solidity
           - codestral-2501
           - codestral-latest
           - codestral-mamba
@@ -191,7 +183,6 @@ endpoints:
           - command-r-v1
           - command-r7b-12-2024
           - command-text-v14
-          - deepcoder-14b-preview
           - deepseek-chat
           - deepseek-chat-v3-0324
           - deepseek-r1
@@ -205,6 +196,7 @@ endpoints:
           - dolphin-2.9.1-llama-3-70b
           - dolphin-mixtral-8x22b
           - dolphin-mixtral-8x7b
+          - eu.amazon.nova-lite-v1:0
           - eva-llama-3.33-70b
           - eva-qwen-2.5-32b
           - eva-qwen-2.5-72b
@@ -219,32 +211,36 @@ endpoints:
           - gemini-2.0-flash-lite
           - gemini-2.0-flash-lite-001
           - gemini-2.0-flash-lite-preview-02-05
+          - gemini-2.5-flash
+          - gemini-2.5-flash-preview
+          - gemini-2.5-pro
           - gemini-2.5-pro-exp-03-25
           - gemini-2.5-pro-preview-03-25
-          - gemini-flash
           - gemini-flash-1.5
           - gemini-flash-1.5-8b
+          - gemini-flash-1.5-8b-exp
           - gemini-pro
           - gemini-pro-1.5
           - gemini-pro-vision
           - gemma-1.1-7b-it
+          - gemma-2
           - gemma-2-27b-it
           - gemma-2-9b-it
           - gemma-2b-it
+          - gemma-3
           - gemma-3-12b-it
           - gemma-3-27b-it
           - gemma-3-4b-it
           - general
+          - glm-4-32b
+          - glm-z1-32b
           - goliath-120b
-          - gpt-3.5
           - gpt-3.5-turbo
           - gpt-3.5-turbo-0125
           - gpt-3.5-turbo-0613
           - gpt-3.5-turbo-1106
           - gpt-3.5-turbo-16k
           - gpt-3.5-turbo-instruct
-          - gpt-35-turbo
-          - gpt-35-turbo-16k
           - gpt-4
           - gpt-4-0125-preview
           - gpt-4-0314
@@ -257,6 +253,12 @@ endpoints:
           - gpt-4-turbo-2024-04-09
           - gpt-4-turbo-preview
           - gpt-4-vision-preview
+          - gpt-4.1
+          - gpt-4.1-2025-04-14
+          - gpt-4.1-mini
+          - gpt-4.1-mini-2025-04-14
+          - gpt-4.1-nano
+          - gpt-4.1-nano-2025-04-14
           - gpt-4.5-preview
           - gpt-4.5-preview-2025-02-27
           - gpt-4o
@@ -278,6 +280,7 @@ endpoints:
           - grok-2-1212
           - grok-2-latest
           - grok-2-vision-1212
+          - grok-3
           - grok-3-beta
           - grok-3-mini-beta
           - grok-beta
@@ -307,11 +310,18 @@ endpoints:
           - l3.1-euryale-70b
           - l3.3-electra-r1-70b
           - l3.3-euryale-70b
+          - large-context
           - lfm-3b
           - lfm-40b
           - lfm-7b
           - llama-2-13b-chat
           - llama-2-70b-chat
+          - llama-3-1-large
+          - llama-3-1-small
+          - llama-3-2-large
+          - llama-3-2-small
+          - llama-3-3-large
+          - llama-3-3-small
           - llama-3-70b-instruct
           - llama-3-8b-instruct
           - llama-3-lumimaid-70b
@@ -326,25 +336,23 @@ endpoints:
           - llama-3.1-sonar-large-128k-online
           - llama-3.1-sonar-small-128k-online
           - llama-3.1-swallow-70b-instruct-v0.3
-          - llama-3.1-swallow-8b-instruct-v0.3
           - llama-3.2-11b-vision-instruct
           - llama-3.2-1b-instruct
           - llama-3.2-3b-instruct
           - llama-3.2-90b-vision-instruct
           - llama-3.3-70b-instruct
+          - llama-4
           - llama-4-maverick
           - llama-4-scout
           - llama-guard-2-8b
           - llama-guard-3-8b
           - llama2-13b-chat-v1
           - llama2-70b-chat-v1
-          - llama3-1
           - llama3-1-405b-instruct-v1:0
           - llama3-1-70b-instruct-v1
           - llama3-1-70b-instruct-v1:0
           - llama3-1-8b-instruct-v1
           - llama3-1-8b-instruct-v1:0
-          - llama3-2
           - llama3-2-11b-instruct-v1
           - llama3-2-1b-instruct-v1
           - llama3-2-3b-instruct-v1
@@ -354,6 +362,7 @@ endpoints:
           - llama3-8b-instruct-v1
           - llama3.1-typhoon2-70b-instruct
           - llama3.1-typhoon2-8b-instruct
+          - llemma_7b
           - lzlv_70b_fp16_hf
           - magnum-72b
           - magnum-v2-72b
@@ -392,7 +401,9 @@ endpoints:
           - mn-celeste-12b
           - mn-inferor-12b
           - mn-starcannon-12b
+          - multimodal
           - mythalion-13b
+          - mythomax
           - mythomax-l2-13b
           - nai-meta-v1
           - noromaid-20b
@@ -412,9 +423,14 @@ endpoints:
           - o1-preview
           - o1-preview-2024-09-12
           - o1-pro
+          - o3
+          - o3-2025-04-16
           - o3-mini
           - o3-mini-2025-01-31
           - o3-mini-high
+          - o4-mini
+          - o4-mini-2025-04-16
+          - o4-mini-high
           - olympus-premier-v1
           - online-llama
           - openchat-3.6-8b
@@ -434,8 +450,14 @@ endpoints:
           - pixtral-large-2411
           - pixtral-large-2502-v1
           - pixtral-large-latest
+          - premium
+          - premium-coding
           - qvq-72b-preview
+          - qwen-2-5-large
+          - qwen-2-5-small
           - qwen-2-72b-instruct
+          - qwen-2-large
+          - qwen-2-small
           - qwen-2-vl-7b-instruct
           - qwen-2.5-72b-instruct
           - qwen-2.5-7b-instruct
@@ -447,22 +469,21 @@ endpoints:
           - qwen-turbo
           - qwen-vl-max
           - qwen-vl-plus
-          - qwen1-5
-          - qwen2
-          - qwen2.5-32b-instruct
+          - qwen2.5-coder-7b-instruct
           - qwen2.5-vl-32b-instruct
           - qwen2.5-vl-72b-instruct
           - qwq-32b
-          - qwq-32b-arliai-rpr-v1
           - qwq-32b-preview
           - r1-1776
           - r1-v1
+          - reasoners
           - remm-slerp-l2-13b
           - rocinante-12b
           - scb10x-llama3-1-typhoon2-70b-instruct
           - scb10x-llama3-1-typhoon2-8b-instruct
           - scb10x-llama3-typhoon-v1-5-8b-instruct
           - scb10x-llama3-typhoon-v1-5x-4f316
+          - shisa-v2-llama3.3-70b
           - skyfall-36b-v2
           - sonar
           - sonar-deep-research
@@ -471,13 +492,13 @@ endpoints:
           - sonar-reasoning-pro
           - sorcererlm-8x22b
           - starcoder2-15b-instruct-v0.1
-          - test
           - titan
           - titan-text-express-v1
           - titan-text-lite-v1
           - titan-text-premier-v1
           - titan-tg1-large
           - toppy-m-7b
+          - ultra-fast
           - unslopnemo-12b
           - wayfarer-large-70b-llama-3.3
           - weaver
@@ -499,7 +520,6 @@ endpoints:
         default:
           - c4ai-aya-expanse-32b
           - c4ai-aya-vision-32b
-          - command
           - command-a-03-2025
           - command-light-nightly
           - command-nightly
@@ -584,17 +604,12 @@ endpoints:
           - accounts/fireworks/models/qwen2p5-coder-32b-instruct
           - accounts/fireworks/models/qwen2p5-vl-32b-instruct
           - accounts/fireworks/models/qwq-32b
+          - accounts/instacart/models/srl-finetune-0417-debug
           - accounts/ks2025-c3e5c8/models/al1
           - accounts/perplexity/models/r1-1776
           - accounts/sentientfoundation/models/dobby-unhinged-llama-3-3-70b-new
           - accounts/yi-01-ai/models/yi-large
           - accounts/zmd5zer-d5cab1/models/ft-10cf39a6-ebbdd
-          - accounts/zmd5zer-d5cab1/models/ft-4d888079-6d48b
-          - accounts/zmd5zer-d5cab1/models/ft-592a9b1f-1bfb4
-          - accounts/zmd5zer-d5cab1/models/ft-6a14a847-bb278
-          - accounts/zmd5zer-d5cab1/models/ft-79313e32-d65d0
-          - accounts/zmd5zer-d5cab1/models/ft-e6c8e46b-ea5e4
-          - accounts/zmd5zer-d5cab1/models/ft-fd5e5bdb-49bf1
         fetch: false
       titleConvo: true
       titleModel: "accounts/fireworks/models/llama-v2-7b-chat"
@@ -624,7 +639,6 @@ endpoints:
           - Meta-Llama-3.1-70B-Instruct
           - Meta-Llama-3.1-8B-Instruct
           - Mistral-Nemo
-          - Mistral-large
           - Mistral-large-2407
           - Mistral-small
           - Phi-3-medium-128k-instruct
@@ -689,6 +703,8 @@ endpoints:
       models:
         default:
           - allam-2-7b
+          - compound-beta
+          - compound-beta-mini
           - deepseek-r1-distill-llama-70b
           - gemma2-9b-it
           - llama-3.1-8b-instant
@@ -733,6 +749,7 @@ endpoints:
           - Qwen/Qwen2.5-7B-Instruct
           - Qwen/Qwen2.5-Coder-32B-Instruct
           - TinyLlama/TinyLlama-1.1B-Chat-v1.0
+          - agentica-org/DeepCoder-14B-Preview
           - berkeley-nest/Starling-LM-7B-alpha
           - cognitivecomputations/dolphin-2.5-mixtral-8x7b
           - databricks/dbrx-base
@@ -742,7 +759,6 @@ endpoints:
           - deepseek-ai/DeepSeek-R1-Distill-Llama-70B
           - deepseek-ai/DeepSeek-R1-Distill-Llama-8B
           - deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
-          - deepseek-ai/DeepSeek-R1-Distill-Qwen-14B
           - deepseek-ai/DeepSeek-R1-Distill-Qwen-32B
           - deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
           - deepseek-ai/DeepSeek-R1-Zero
@@ -969,6 +985,11 @@ endpoints:
           - Steelskull/L3.3-MS-Evayale-70B
           - Steelskull/L3.3-MS-Nevoria-70b
           - Steelskull/L3.3-Nevoria-R1-70b
+          - THUDM/GLM-4-32B-0414
+          - THUDM/GLM-4-9B-0414
+          - THUDM/GLM-Z1-32B-0414
+          - THUDM/GLM-Z1-9B-0414
+          - THUDM/GLM-Z1-Rumination-32B-0414
           - TheDrummer/Anubis-70B-v1
           - TheDrummer/Cydonia-24B-v2
           - TheDrummer/Rocinante-12B-v1.1
@@ -1018,6 +1039,8 @@ endpoints:
           - deepseek-reasoner-cheaper
           - deepseek-v3-0324
           - dolphin-2.9.2-qwen2-72b
+          - doubao-1-5-thinking-pro-250415
+          - doubao-1-5-thinking-pro-vision-250415
           - doubao-1.5-pro-256k
           - doubao-1.5-pro-32k
           - doubao-1.5-vision-pro-32k
@@ -1035,6 +1058,8 @@ endpoints:
           - gemini-2.0-flash-thinking-exp-1219
           - gemini-2.0-pro-exp-02-05
           - gemini-2.0-pro-reasoner
+          - gemini-2.5-flash-preview-04-17
+          - gemini-2.5-flash-preview-04-17:thinking
           - gemini-2.5-pro-exp-03-25
           - gemini-2.5-pro-preview-03-25
           - gemini-exp-1206
@@ -1047,10 +1072,13 @@ endpoints:
           - glm-4-long
           - glm-4-plus
           - glm-4-plus-0111
+          - glm-z1-air
+          - glm-z1-airx
           - glm-zero-preview
           - google/gemini-flash-1.5
           - gpt-3.5-turbo
           - gpt-4-turbo-preview
+          - gpt-4.1-reasoner
           - gpt-4.5-preview
           - gpt-4.5-preview-2025-02-27
           - gpt-4o
@@ -1098,9 +1126,12 @@ endpoints:
           - nvidia/Llama-3.3-Nemotron-Super-49B-v1
           - o1
           - o1-preview
+          - o3
           - o3-mini
           - o3-mini-high
           - o3-mini-low
+          - o4-mini
+          - o4-mini-high
           - open-r1/OlympicCoder-32B
           - open-r1/OlympicCoder-7b
           - openai/gpt-4.1
@@ -1120,6 +1151,7 @@ endpoints:
           - qwq-32b
           - r1-1776
           - raifle/sorcererlm-8x22b
+          - shisa-ai/shisa-v2-llama3.3-70b
           - sonar
           - sonar-deep-research
           - sonar-pro
@@ -1351,10 +1383,10 @@ endpoints:
           - qwen/qwq-32b-preview:free
           - qwen/qwq-32b:free
           - rekaai/reka-flash-3:free
+          - shisa-ai/shisa-v2-llama3.3-70b:free
           - sophosympatheia/rogue-rose-103b-v0.2:free
-          - '---STEALTH---'
-          - openrouter/optimus-alpha
-          - openrouter/quasar-alpha
+          - thudm/glm-4-32b:free
+          - thudm/glm-z1-32b:free
           - '---BETA---'
           - anthropic/claude-2.0:beta
           - anthropic/claude-2.1:beta
@@ -1423,6 +1455,8 @@ endpoints:
           - '---GOOGLE---'
           - google/gemini-2.0-flash-001
           - google/gemini-2.0-flash-lite-001
+          - google/gemini-2.5-flash-preview
+          - google/gemini-2.5-flash-preview:thinking
           - google/gemini-2.5-pro-preview-03-25
           - google/gemini-flash-1.5
           - google/gemini-flash-1.5-8b
@@ -1537,8 +1571,11 @@ endpoints:
           - openai/o1-preview
           - openai/o1-preview-2024-09-12
           - openai/o1-pro
+          - openai/o3
           - openai/o3-mini
           - openai/o3-mini-high
+          - openai/o4-mini
+          - openai/o4-mini-high
           - '---PERPLEXITY---'
           - perplexity/llama-3.1-sonar-large-128k-online
           - perplexity/llama-3.1-sonar-small-128k-online
@@ -1560,7 +1597,7 @@ endpoints:
           - qwen/qwen-turbo
           - qwen/qwen-vl-max
           - qwen/qwen-vl-plus
-          - qwen/qwen2.5-32b-instruct
+          - qwen/qwen2.5-coder-7b-instruct
           - qwen/qwen2.5-vl-32b-instruct
           - qwen/qwen2.5-vl-72b-instruct
           - qwen/qwq-32b
@@ -1569,7 +1606,6 @@ endpoints:
           - sao10k/fimbulvetr-11b-v2
           - sao10k/l3-euryale-70b
           - sao10k/l3-lunaris-8b
-          - sao10k/l3.1-70b-hanami-x1
           - sao10k/l3.1-euryale-70b
           - sao10k/l3.3-euryale-70b
           - '---THEDRUMMER---'
@@ -1614,8 +1650,6 @@ endpoints:
           - scb10x/llama3.1-typhoon2-8b-instruct
           - sophosympatheia/midnight-rose-70b
           - steelskull/l3.3-electra-r1-70b
-          - tokyotech-llm/llama-3.1-swallow-70b-instruct-v0.3
-          - tokyotech-llm/llama-3.1-swallow-8b-instruct-v0.3
           - undi95/remm-slerp-l2-13b
           - undi95/toppy-m-7b
           - xwin-lm/xwin-lm-70b
@@ -1700,6 +1734,13 @@ endpoints:
           - Qwen/Qwen2.5-7B-Instruct-Turbo
           - Qwen/Qwen2.5-Coder-32B-Instruct
           - Qwen/Qwen2.5-VL-72B-Instruct
+          - arcee-ai/arcee-blitz
+          - arcee-ai/caller
+          - arcee-ai/coder-large
+          - arcee-ai/maestro-reasoning
+          - arcee-ai/virtuoso-large
+          - arcee-ai/virtuoso-medium-v2
+          - arcee_ai/arcee-spotlight
           - deepseek-ai/DeepSeek-R1
           - deepseek-ai/DeepSeek-R1-Distill-Llama-70B
           - deepseek-ai/DeepSeek-R1-Distill-Llama-70B-free
@@ -1737,8 +1778,6 @@ endpoints:
           - nvidia/Llama-3.1-Nemotron-70B-Instruct-HF
           - scb10x/scb10x-llama3-1-typhoon2-70b-instruct
           - scb10x/scb10x-llama3-1-typhoon2-8b-instruct
-          - scb10x/scb10x-llama3-typhoon-v1-5-8b-instruct
-          - scb10x/scb10x-llama3-typhoon-v1-5x-4f316
           - togethercomputer/MoA-1
           - togethercomputer/MoA-1-Turbo
           - upstage/SOLAR-10.7B-Instruct-v1.0
@@ -1812,6 +1851,9 @@ endpoints:
           - gemma-3-4b-it@deepinfra
           - gpt-3.5-turbo@openai
           - gpt-4-turbo@openai
+          - gpt-4.1-mini@openai
+          - gpt-4.1-nano@openai
+          - gpt-4.1@openai
           - gpt-4.5-preview@openai
           - gpt-4@openai
           - gpt-4o-2024-05-13@openai
@@ -1906,6 +1948,8 @@ endpoints:
           - o1-pro@openai
           - o1@openai
           - o3-mini@openai
+          - o3@openai
+          - o4-mini@openai
           - qwen-2-72b-instruct@together-ai
           - qwen-2.5-72b-instruct@deepinfra
           - qwen-2.5-72b-instruct@fireworks-ai
